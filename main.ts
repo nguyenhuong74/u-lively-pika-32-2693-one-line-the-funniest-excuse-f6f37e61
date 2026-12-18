@@ -41,6 +41,11 @@ if (LINE.length < 1 || LINE.length > 160) {
 if (LINE !== LINE.trim()) {
   throw new Error("entry must not have leading or trailing whitespace");
 }
+// A complete excuse should read as a finished sentence, so require the
+// line to end with sentence punctuation (. ! or ?) rather than trailing off.
+if (!/[.!?]$/.test(LINE)) {
+  throw new Error("entry must end with sentence punctuation (. ! or ?)");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
